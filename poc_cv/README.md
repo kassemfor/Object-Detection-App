@@ -41,6 +41,14 @@ python poc_cv/app.py
 
 - `http://127.0.0.1:5000/`
 
+## CI
+
+This repository includes a lightweight GitHub Actions workflow that runs on pushes and pull requests to `main`. It performs quick lint and syntax checks so CI can run fast without installing large ML packages.
+
+Badge (build status):
+
+![CI](https://github.com/kassemfor/Object-Detection-App/actions/workflows/ci.yml/badge.svg)
+
 ## Usage
 
 ### File Upload Detection
