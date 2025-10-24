@@ -1,0 +1,6 @@
+torch
+torchvision
+flask
+Pillow
+requests
+numpy
