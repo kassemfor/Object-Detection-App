@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Object Detection PoC</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Object Detection</h1>
+
+    <section class="upload">
+      <h2>Upload an image</h2>
+      <input id="fileInput" type="file" accept="image/*">
+      <div class="controls">
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect">
+          <option value="ssdlite320_mobilenet_v3_large">ssdlite320_mobilenet_v3_large (faster)</option>
+          <option value="fasterrcnn_resnet50_fpn">fasterrcnn_resnet50_fpn (more accurate)</option>
+        </select>
+        <button id="loadModelBtn">Load Model</button>
+        <div id="modelStatus" class="status-indicator">
+          <div class="spinner"></div>
+          <span>Current: <span id="currentModel">loading...</span></span>
+        </div>
+        <label for="threshold">Threshold</label>
+        <input id="threshold" type="number" step="0.05" min="0" max="1" value="0.5">
+        <button id="uploadBtn">Upload & Detect</button>
+      </div>
+    </section>
+
+    <section class="live">
+      <h2>Live camera</h2>
+        <div class="controls">
+        <button id="startCam">Start Camera</button>
+        <button id="stopCam" disabled>Stop Camera</button>
+        <label for="interval">Interval (ms)</label>
+        <input id="interval" type="number" value="500" min="100" step="100">
+        <label for="modelSelectLive">Model</label>
+        <select id="modelSelectLive">
+          <option value="ssdlite320_mobilenet_v3_large">ssdlite320_mobilenet_v3_large</option>
+          <option value="fasterrcnn_resnet50_fpn">fasterrcnn_resnet50_fpn</option>
+        </select>
+        <button id="loadModelBtnLive">Load Model</button>
+        <div id="modelStatusLive" class="status-indicator">
+          <div class="spinner"></div>
+          <span>Current: <span id="currentModelLive">loading...</span></span>
+        </div>
+        <label for="thresholdLive">Threshold</label>
+        <input id="thresholdLive" type="number" step="0.05" min="0" max="1" value="0.5">
+      </div>
+      <video id="video" autoplay playsinline></video>
+    </section>
+
+    <section class="results">
+      <h2>Result</h2>
+      <div class="images">
+        <div>
+          <h3>Original</h3>
+          <img id="origImg" src="" alt="original image">
+        </div>
+        <div>
+          <h3>Annotated</h3>
+          <img id="annotatedImg" src="" alt="annotated image">
+        </div>
+      </div>
+      <pre id="jsonOut"></pre>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
